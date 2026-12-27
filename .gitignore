@@ -1,0 +1,5 @@
+*.pem
+*.key
+.env
+*secret*
+*api_key*
