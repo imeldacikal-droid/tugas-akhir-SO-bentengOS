@@ -1,0 +1,13 @@
+#!/bin/bash
+DEST_BASE="/srv/benteng-backup"
+TARGET="${1:-/srv/benteng-restore}"
+LATEST=$(ls -1dt "$DEST_BASE"/backup-* 2>/dev/null | head -n 1)
+
+if [ -z "$LATEST" ]; then
+  echo "Tidak ada folder backup ditemukan di $DEST_BASE"
+  exit 1
+fi
+
+mkdir -p "$TARGET"
+rsync -a "$LATEST/" "$TARGET/"
+echo "Berhasil dipulihkan dari: $LATEST -> $TARGET"
